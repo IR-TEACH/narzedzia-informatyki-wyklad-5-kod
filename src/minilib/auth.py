@@ -1,4 +1,7 @@
 """Logowanie do API tokenem. W prawdziwej aplikacji: baza kont i hasła."""
+
+from typing import Annotated
+
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
@@ -11,9 +14,12 @@ TOKENS = {
 
 
 def current_member(
-    cred: HTTPAuthorizationCredentials = Depends(HTTPBearer()),
+    cred: Annotated[HTTPAuthorizationCredentials, Depends(HTTPBearer())],
 ) -> Member:
     member = TOKENS.get(cred.credentials)
     if member is None:
         raise HTTPException(401, "Nieznany token")
     return member
+
+
+CurrentMember = Annotated[Member, Depends(current_member)]

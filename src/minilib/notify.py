@@ -1,4 +1,5 @@
 """Przypomnienia SMS o terminie zwrotu książki."""
+
 import os
 
 from minilib.member import Member

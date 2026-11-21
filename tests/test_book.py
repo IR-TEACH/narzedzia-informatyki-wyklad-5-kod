@@ -4,8 +4,12 @@ from minilib.book import Book
 
 
 def test_from_dict_reads_all_fields():
-    data = {"isbn": "978-0-13-235088-4", "title": "Clean Code",
-            "author": "Martin, Robert", "copies": 3}
+    data = {
+        "isbn": "978-0-13-235088-4",
+        "title": "Clean Code",
+        "author": "Martin, Robert",
+        "copies": 3,
+    }
 
     book = Book.from_dict(data)
 

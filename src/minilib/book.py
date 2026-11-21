@@ -1,4 +1,5 @@
 """Model książki w bibliotece MiniLib."""
+
 from dataclasses import dataclass
 
 from minilib.validation import is_valid_isbn13

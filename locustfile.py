@@ -1,4 +1,5 @@
 """Test obciążeniowy API: uv run locust (potem http://localhost:8089)"""
+
 from locust import HttpUser, between, task
 
 

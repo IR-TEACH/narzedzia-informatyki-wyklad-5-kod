@@ -10,7 +10,7 @@ def test_borrow_decreases_copies(library, anna):
 
 
 def test_borrow_without_copies_raises(library, anna):
-    library.borrow(anna, "978-0-13-475759-9")      # Refactoring: 1 egz.
+    library.borrow(anna, "978-0-13-475759-9")  # Refactoring: 1 egz.
 
     with pytest.raises(LoanError):
         library.borrow(anna, "978-0-13-475759-9")

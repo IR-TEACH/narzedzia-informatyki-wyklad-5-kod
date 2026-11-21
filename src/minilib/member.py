@@ -1,4 +1,5 @@
 """Model czytelnika biblioteki."""
+
 from dataclasses import dataclass
 
 from minilib.validation import is_valid_email

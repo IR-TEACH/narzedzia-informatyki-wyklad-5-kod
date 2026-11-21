@@ -1,4 +1,5 @@
 """Duży katalog do testu obciążeniowego: uv run python scripts/make_catalog.py"""
+
 import json
 import sys
 

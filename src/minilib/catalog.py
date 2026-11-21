@@ -1,4 +1,5 @@
 """Wypisuje katalog książek jako tabelę."""
+
 from rich.console import Console
 from rich.table import Table
 
