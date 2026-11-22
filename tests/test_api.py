@@ -47,3 +47,7 @@ def test_cannot_read_others_loans():
     response = client.get("/members/anna.nowak@example.com/loans", headers=JAN)
 
     assert response.status_code == 403
+
+
+def test_overdue_report():
+    assert client.get("/reports/overdue").status_code == 200

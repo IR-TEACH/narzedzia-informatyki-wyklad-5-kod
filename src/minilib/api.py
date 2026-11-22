@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException
 from minilib.auth import CurrentMember
 from minilib.book import Book
 from minilib.library import Library, LoanError
+from minilib.reports import load_loans, overdue_report
 
 app = FastAPI(title="MiniLib")
 library = Library.from_file(os.environ.get("MINILIB_BOOKS", "data/books.json"))
@@ -34,3 +35,8 @@ def member_loans(email: str, member: CurrentMember) -> list[str]:
     if email != member.email:
         raise HTTPException(403, "To nie Twoje wypożyczenia")
     return library.loans.get(email, [])
+
+
+@app.get("/reports/overdue")
+def report_overdue() -> list[str]:
+    return overdue_report(load_loans(), library)

@@ -11,3 +11,12 @@ uv run uvicorn minilib.api:app --reload     # API: http://127.0.0.1:8000/docs
 ```
 
 Tokeny testowe API: `token-anna`, `token-jan`.
+
+Jakość kodu:
+
+```
+uv run ruff check                                   # linter
+uv run pytest --cov=minilib --cov-branch --cov-report=term-missing
+uv run mypy src                                     # typy
+uv run pre-commit install                           # bramka przed każdym commitem
+```
