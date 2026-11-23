@@ -11,8 +11,9 @@ def load_loans(path="data/loans.json"):
         return json.load(f)
 
 
-def overdue_report(loans, library, now=datetime.now()):
+def overdue_report(loans, library, now=None):
     """Wypożyczenia, których termin minął albo mija dziś."""
+    now = now or datetime.now()
     lines = [f"Raport z {now:%Y-%m-%d %H:%M:%S}"]
     for loan in loans:
         days_late = (now.date() - date.fromisoformat(loan["due"])).days
