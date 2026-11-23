@@ -1,11 +1,13 @@
 """HTTP API MiniLib. Start: uv run uvicorn minilib.api:app --reload"""
 
 import os
+from decimal import Decimal
 
 from fastapi import FastAPI, HTTPException
 
 from minilib.auth import CurrentMember
 from minilib.book import Book
+from minilib.fines import calculate_fine
 from minilib.library import Library, LoanError
 from minilib.reports import load_loans, overdue_report
 
@@ -40,3 +42,8 @@ def member_loans(email: str, member: CurrentMember) -> list[str]:
 @app.get("/reports/overdue")
 def report_overdue() -> list[str]:
     return overdue_report(load_loans(), library)
+
+
+@app.get("/fines/{days_late}")
+def fine(days_late: int) -> Decimal:
+    return calculate_fine(days_late)
