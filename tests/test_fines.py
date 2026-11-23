@@ -9,3 +9,7 @@ def test_fine_per_day():
 
 def test_fine_is_capped():
     assert calculate_fine(100) == Decimal("20.00")
+
+
+def test_no_fine_when_returned_on_time():
+    assert calculate_fine(0) == Decimal("0.00")
